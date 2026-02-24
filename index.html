@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bertelsmann Monthly Review - Jan'26</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --pink: #E91E8C;
+            --pink-light: #FCE4F2;
+            --pink-glow: rgba(233, 30, 140, 0.15);
+            --pink-dark: #C4177A;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y proximity;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(233,30,140,0.08);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(233,30,140,0.08);
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--pink);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 0.4rem 0.75rem;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--pink);
+            background: var(--pink-glow);
+        }
+
+        /* ── Progress bar ── */
+        .progress-bar {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink), #ff6ec7);
+            z-index: 999;
+            transition: width 0.1s linear;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* ── Sections ── */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 2rem 60px;
+            position: relative;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ── Reveal animation ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ── Tag / Label ── */
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--pink);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title span {
+            color: var(--pink);
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--gray);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        /* ── Hero ── */
+        #hero {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fff 40%, #fce7f3 100%);
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-left .tag {
+            font-size: 0.85rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .hero-cta:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233, 30, 140, 0.3);
+        }
+
+        .hero-cta svg {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-cta:hover svg {
+            transform: translateY(3px);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-orb {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fce4f2, #f9a8d4, var(--pink));
+            opacity: 0.6;
+            filter: blur(60px);
+            animation: orbFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.05); }
+        }
+
+        .hero-stats {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .hero-stat-card {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 1.25rem 1.75rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(233, 30, 140, 0.1);
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+
+        .hero-stat-card:nth-child(1) { animation-delay: 0s; transform: translateX(-60px); }
+        .hero-stat-card:nth-child(2) { animation-delay: 1.3s; transform: translateX(60px); }
+        .hero-stat-card:nth-child(3) { animation-delay: 2.6s; transform: translateX(-30px); }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-stat-card .number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--pink);
+        }
+
+        .hero-stat-card .label {
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin-top: 0.15rem;
+        }
+
+        /* ── Structural Shift ── */
+        #structural-shift {
+            background: var(--white);
+        }
+
+        .shift-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2.5rem;
+        }
+
+        .shift-card {
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid #f3e8ff;
+            background: var(--white);
+            transition: all 0.4s ease;
+        }
+
+        .shift-card:hover {
+            border-color: rgba(233, 30, 140, 0.2);
+            box-shadow: 0 20px 60px rgba(233, 30, 140, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .shift-card.highlight {
+            background: linear-gradient(135deg, var(--pink), #d946a8);
+            color: white;
+            border: none;
+        }
+
+        .shift-card.highlight h3,
+        .shift-card.highlight li {
+            color: white;
+        }
+
+        .shift-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--dark);
+        }
+
+        .shift-card.highlight h3 {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .shift-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .shift-card li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--gray);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .shift-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pink);
+        }
+
+        .shift-card.highlight li::before {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .shift-card li strong {
+            font-weight: 600;
+        }
+
+        /* ── Booking Trend ── */
+        #bookings {
+            background: linear-gradient(180deg, #fdf2f8 0%, #fff 100%);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            background: var(--white);
+            border: 1px solid rgba(233, 30, 140, 0.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(233, 30, 140, 0.1);
+            border-color: rgba(233, 30, 140, 0.2);
+        }
+
+        .metric-number {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 900;
+            color: var(--dark);
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .metric-number .counter-value {
+            display: inline;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-top: 0.5rem;
+        }
+
+        .metric-desc {
+            font-size: 0.82rem;
+            color: var(--gray);
+            margin-top: 0.35rem;
+        }
+
+        .booking-footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* ── Conversion ── */
+        #conversion {
+            background: var(--white);
+        }
+
+        .conversion-visual {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            justify-content: center;
+        }
+
+        .conv-box {
+            flex: 1;
+            max-width: 380px;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .conv-box.before {
+            background: var(--light-gray);
+            border: 1px solid #e5e7eb;
+        }
+
+        .conv-box.after {
+            background: linear-gradient(135deg, #fce4f2, #fdf2f8);
+            border: 2px solid var(--pink);
+            box-shadow: 0 20px 60px rgba(233, 30, 140, 0.12);
+        }
+
+        .conv-box .step-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .conv-box.after .step-label {
+            color: var(--pink);
+        }
+
+        .conv-box .conv-number {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .conv-box.before .conv-number {
+            color: var(--gray);
+        }
+
+        .conv-box.after .conv-number {
+            color: var(--pink);
+        }
+
+        .conv-arrow {
+            font-size: 2.5rem;
+            color: var(--pink);
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { transform: translateX(0); opacity: 1; }
+            50% { transform: translateX(8px); opacity: 0.6; }
+        }
+
+        .conv-notes {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: #fdf2f8;
+            border-radius: 16px;
+            border-left: 4px solid var(--pink);
+        }
+
+        .conv-notes h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 0.75rem;
+        }
+
+        .conv-notes ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .conv-notes li {
+            font-size: 0.9rem;
+            color: var(--gray);
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .conv-notes li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--pink);
+        }
+
+        /* ── Plan Mix ── */
+        #plan-mix {
+            background: linear-gradient(180deg, #fff 0%, #fdf2f8 100%);
+        }
+
+        .plan-mix-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .big-stat {
+            text-align: left;
+        }
+
+        .big-stat .number {
+            font-size: clamp(5rem, 10vw, 8rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--pink), #d946a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .big-stat .desc {
+            font-size: 1.15rem;
+            color: var(--gray);
+            margin-top: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .big-stat .desc strong {
+            color: var(--dark);
+        }
+
+        .signals-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .signals-box h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .signal-item {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: var(--white);
+            border: 1px solid rgba(233, 30, 140, 0.1);
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .signal-item:hover {
+            border-color: var(--pink);
+            box-shadow: 0 8px 25px rgba(233, 30, 140, 0.08);
+            transform: translateX(4px);
+        }
+
+        /* ── Engagement ── */
+        #engagement {
+            background: var(--white);
+        }
+
+        .chart-area {
+            margin-top: 2.5rem;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            align-items: end;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 3rem;
+            height: 320px;
+            padding: 0 2rem;
+            justify-content: center;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .bar-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .bar {
+            width: 120px;
+            border-radius: 12px 12px 4px 4px;
+            transition: height 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
+        }
+
+        .bar.dec {
+            background: var(--dark);
+            height: 0;
+        }
+
+        .bar.jan {
+            background: linear-gradient(180deg, var(--pink), var(--pink-dark));
+            height: 0;
+        }
+
+        .bar.dec.animate { height: 250px; }
+        .bar.jan.animate { height: 262px; }
+
+        .bar-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .chart-notes {
+            padding-bottom: 2rem;
+        }
+
+        .chart-notes h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .chart-notes ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .chart-notes li {
+            font-size: 0.95rem;
+            color: var(--gray);
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .chart-notes li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pink);
+        }
+
+        /* ── ARPU ── */
+        #arpu {
+            background: linear-gradient(180deg, #fdf2f8 0%, #fff 100%);
+        }
+
+        .arpu-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .arpu-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .arpu-card {
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            background: var(--pink-light);
+            border-left: 4px solid var(--pink);
+            transition: all 0.3s ease;
+        }
+
+        .arpu-card:hover {
+            transform: translateX(6px);
+        }
+
+        .arpu-card .arpu-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 0.35rem;
+        }
+
+        .arpu-card .arpu-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .arpu-card .arpu-note {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+
+        .arpu-highlight {
+            text-align: center;
+        }
+
+        .arpu-highlight .big-text {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--pink);
+            line-height: 1.2;
+        }
+
+        /* ── Acceptance ── */
+        #acceptance {
+            background: var(--white);
+        }
+
+        .acceptance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2.5rem;
+        }
+
+        .donut-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem;
+            border-radius: 20px;
+            background: var(--white);
+            border: 1px solid rgba(233, 30, 140, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .donut-card:hover {
+            box-shadow: 0 20px 60px rgba(233, 30, 140, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .donut-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 1.5rem;
+        }
+
+        .donut-wrapper svg {
+            transform: rotate(-90deg);
+        }
+
+        .donut-wrapper .donut-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--pink);
+        }
+
+        .donut-card .donut-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .donut-card .donut-sublabel {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-align: center;
+            margin-top: 0.25rem;
+        }
+
+        .acceptance-notes {
+            margin-top: 2rem;
+            padding: 1.5rem 2rem;
+            background: #fdf2f8;
+            border-radius: 12px;
+        }
+
+        .acceptance-notes ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .acceptance-notes li {
+            font-size: 0.9rem;
+            color: var(--gray);
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .acceptance-notes li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--pink);
+        }
+
+        /* ── Partner Reset ── */
+        #partner-reset {
+            background: linear-gradient(180deg, #fff 0%, #fdf2f8 100%);
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .partner-card {
+            padding: 2rem;
+            border-radius: 16px;
+            background: var(--white);
+            border-top: 3px solid var(--pink);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.4s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(233, 30, 140, 0.1);
+        }
+
+        .partner-card .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            font-size: 1.3rem;
+        }
+
+        .partner-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .partner-card .highlight-text {
+            color: var(--pink);
+            font-weight: 700;
+        }
+
+        /* ── Focus Areas ── */
+        #focus {
+            background: var(--darker);
+            color: white;
+        }
+
+        #focus .tag { color: #f9a8d4; }
+
+        #focus .section-title {
+            color: white;
+        }
+
+        #focus .section-title span {
+            color: #f472b6;
+        }
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+        }
+
+        .focus-item {
+            padding: 1.75rem;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .focus-item:hover {
+            background: rgba(233, 30, 140, 0.12);
+            border-color: rgba(233, 30, 140, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .focus-item .focus-num {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .focus-item .focus-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            line-height: 1.4;
+        }
+
+        .focus-full {
+            grid-column: 1 / -1;
+            margin-top: 0.5rem;
+        }
+
+        .focus-full .focus-item {
+            background: linear-gradient(135deg, rgba(233,30,140,0.15), rgba(233,30,140,0.05));
+            border-color: rgba(233,30,140,0.2);
+            text-align: center;
+        }
+
+        /* ── Video Section ── */
+        #video-section {
+            background: var(--darker);
+            color: white;
+            padding: 80px 2rem;
+            min-height: auto;
+        }
+
+        .video-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .video-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            max-width: 400px;
+        }
+
+        .video-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 60px rgba(233, 30, 140, 0.2);
+        }
+
+        .video-thumb {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #2d1b3d, #1a0a2e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumb::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(233,30,140,0.2), transparent);
+        }
+
+        .play-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            box-shadow: 0 4px 20px rgba(233, 30, 140, 0.4);
+        }
+
+        .play-btn svg {
+            fill: white;
+            margin-left: 4px;
+        }
+
+        .video-info {
+            padding: 1.25rem 1.5rem;
+        }
+
+        .video-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .video-info p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 0.35rem;
+        }
+
+        .video-text h3 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .video-text h3 span {
+            color: var(--pink);
+        }
+
+        .video-text p {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+
+        .video-stat {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.6rem 1.25rem;
+            background: rgba(233, 30, 140, 0.15);
+            border-radius: 100px;
+            border: 1px solid rgba(233, 30, 140, 0.3);
+        }
+
+        .video-stat .num {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--pink);
+        }
+
+        .video-stat .txt {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ── Footer ── */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: var(--darker);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* ── Presentation Mode ── */
+        .pres-controls {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 2000;
+            background: rgba(26,26,46,0.9);
+            backdrop-filter: blur(16px);
+            padding: 0.6rem 1.25rem;
+            border-radius: 100px;
+            border: 1px solid rgba(233,30,140,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        body.pres-mode .pres-controls { opacity: 1; pointer-events: auto; }
+
+        .pres-controls button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.3rem 0.6rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .pres-controls button:hover { background: rgba(255,255,255,0.1); }
+
+        .pres-counter {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.82rem;
+            font-weight: 600;
+            min-width: 3.5rem;
+            text-align: center;
+        }
+
+        .pres-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .pres-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+
+        .pres-dot.active {
+            background: var(--pink);
+            transform: scale(1.3);
+        }
+
+        .pres-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 2001;
+            background: rgba(26,26,46,0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(233,30,140,0.2);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pres-toggle:hover {
+            background: var(--pink);
+        }
+
+        body.pres-mode {
+            overflow: hidden;
+        }
+
+        body.pres-mode nav,
+        body.pres-mode .progress-bar,
+        body.pres-mode footer {
+            display: none !important;
+        }
+
+        body.pres-mode section {
+            position: fixed;
+            inset: 0;
+            min-height: 100vh;
+            height: 100vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            overflow-y: auto;
+            z-index: 1;
+        }
+
+        body.pres-mode section.slide-active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        body.pres-mode section .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .hero-content,
+            .shift-grid,
+            .plan-mix-content,
+            .chart-area,
+            .arpu-content,
+            .acceptance-grid,
+            .video-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .booking-grid,
+            .partner-grid,
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .conversion-visual {
+                flex-direction: column;
+            }
+
+            .conv-arrow {
+                transform: rotate(90deg);
+            }
+
+            .bar-chart {
+                gap: 2rem;
+            }
+
+            .bar {
+                width: 80px;
+            }
+
+            section {
+                padding: 80px 1.25rem 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            nav {
+                padding: 0 1.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .metric-number {
+                font-size: 2.5rem;
+            }
+
+            .big-stat .number {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-brand">Bertelsmann Review</div>
+        <div class="nav-links">
+            <a href="#hero" class="active">Home</a>
+            <a href="#structural-shift">Shift</a>
+            <a href="#bookings">Bookings</a>
+            <a href="#conversion">Conversion</a>
+            <a href="#engagement">Engagement</a>
+            <a href="#acceptance">Acceptance</a>
+            <a href="#focus">Focus</a>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="section-inner">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <div class="tag reveal">Jan'26 Update</div>
+                    <h1 class="hero-title reveal reveal-delay-1">Bertelsmann Monthly Review</h1>
+                    <p class="hero-subtitle reveal reveal-delay-2">Post-Reset Operating Momentum</p>
+                    <p class="hero-desc reveal reveal-delay-3">
+                        A structural shift is underway. Growth is now pull-driven, costs are resetting,
+                        and engagement metrics are holding strong post-reset.
+                    </p>
+                    <a href="#structural-shift" class="hero-cta reveal reveal-delay-4">
+                        Explore Key Insights
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+                <div class="hero-visual reveal reveal-delay-2">
+                    <div class="hero-orb"></div>
+                    <div class="hero-stats">
+                        <div class="hero-stat-card">
+                            <div class="number">100+</div>
+                            <div class="label">Daily Bookings</div>
+                        </div>
+                        <div class="hero-stat-card">
+                            <div class="number">88%+</div>
+                            <div class="label">1st Payment Conversion</div>
+                        </div>
+                        <div class="hero-stat-card">
+                            <div class="number">234K</div>
+                            <div class="label">WiomNet Transactions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structural Shift -->
+    <section id="structural-shift">
+        <div class="section-inner">
+            <div class="tag reveal">Structural Shift</div>
+            <h2 class="section-title reveal reveal-delay-1">Shift to <span>Pull-Led Growth</span></h2>
+            <div class="shift-grid">
+                <div class="shift-card reveal reveal-delay-2">
+                    <h3>Post 26th Jan</h3>
+                    <ul>
+                        <li>Bottom-funnel marketing spends reduced to <strong>zero</strong></li>
+                        <li>Growth now entirely <strong>pull-driven</strong></li>
+                        <li>Structural shift from <strong>push-based acquisition</strong> to <strong>demand-led expansion</strong></li>
+                    </ul>
+                </div>
+                <div class="shift-card highlight reveal reveal-delay-3">
+                    <h3>From Next Month Onwards</h3>
+                    <ul>
+                        <li><strong>BDO costs = zero</strong></li>
+                        <li>No push-based demand generation</li>
+                        <li>All BDO-related costs (including severance) booked in <strong>Jan'26</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video-section">
+        <div class="section-inner">
+            <div class="video-content">
+                <div class="video-card reveal">
+                    <div class="video-thumb">
+                        <div class="play-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4>Ek Kahani</h4>
+                        <p>32M views &middot; 1 month ago</p>
+                    </div>
+                </div>
+                <div class="video-text">
+                    <h3 class="reveal reveal-delay-1">Brand Awareness Driving <span>Organic Pull</span></h3>
+                    <p class="reveal reveal-delay-2">
+                        Content-led awareness is fueling organic demand.
+                        The "Ek Kahani" campaign generated massive reach, contributing
+                        to the pull-driven growth model now in effect.
+                    </p>
+                    <div class="video-stat reveal reveal-delay-3">
+                        <span class="num">32M</span>
+                        <span class="txt">views in 1 month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Trend -->
+    <section id="bookings">
+        <div class="section-inner">
+            <div class="tag reveal">Booking Trend</div>
+            <h2 class="section-title reveal reveal-delay-1">Booking Trend <span>Holding Strong</span></h2>
+            <div class="booking-grid">
+                <div class="metric-card reveal reveal-delay-2">
+                    <div class="metric-number"><span class="counter-value" data-target="100">0</span>+</div>
+                    <div class="metric-label">Bookings Daily</div>
+                    <div class="metric-desc">Sustained demand</div>
+                </div>
+                <div class="metric-card reveal reveal-delay-3">
+                    <div class="metric-number">&#8377;<span class="counter-value" data-target="100">0</span></div>
+                    <div class="metric-label">Per Booking</div>
+                    <div class="metric-desc">Booking fee</div>
+                </div>
+                <div class="metric-card reveal reveal-delay-4">
+                    <div class="metric-number">&#8377;<span class="counter-value" data-target="300">0</span></div>
+                    <div class="metric-label">Per Booking</div>
+                    <div class="metric-desc">Netbox security deposit (refundable)</div>
+                </div>
+            </div>
+            <p class="booking-footer reveal reveal-delay-5">Sustained demand despite the reset.</p>
+        </div>
+    </section>
+
+    <!-- Conversion Improvement -->
+    <section id="conversion">
+        <div class="section-inner">
+            <div class="tag reveal">Conversion Improvement</div>
+            <h2 class="section-title reveal reveal-delay-1">Improvement in <span>1st Payment Conversion</span></h2>
+            <div class="conversion-visual">
+                <div class="conv-box before reveal reveal-delay-2">
+                    <div class="step-label">Earlier</div>
+                    <div class="conv-number">~80%</div>
+                </div>
+                <div class="conv-arrow reveal reveal-delay-3">&#8594;</div>
+                <div class="conv-box after reveal reveal-delay-4">
+                    <div class="step-label">Now</div>
+                    <div class="conv-number">~88%+</div>
+                </div>
+            </div>
+            <div class="conv-notes reveal reveal-delay-5">
+                <h4>Early Indicators</h4>
+                <ul>
+                    <li>Majority of non-payers have old context and expect full month plan</li>
+                    <li>Optimizations in progress to provide better clarity</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Mix Shift -->
+    <section id="plan-mix">
+        <div class="section-inner">
+            <div class="tag reveal">Plan Mix Shift</div>
+            <h2 class="section-title reveal reveal-delay-1"><span>Byte-Sized Plans</span> Adoption</h2>
+            <div class="plan-mix-content">
+                <div class="big-stat reveal reveal-delay-2">
+                    <div class="number">~35%</div>
+                    <div class="desc">
+                        of Feb'26 new installs opted for <strong>short-term / Pay-G plans</strong>
+                    </div>
+                </div>
+                <div class="signals-box">
+                    <h3 class="reveal reveal-delay-3">Signals</h3>
+                    <div class="signal-item reveal reveal-delay-4">
+                        Confirms demand for smaller-tenure flexibility.
+                    </div>
+                    <div class="signal-item reveal reveal-delay-5">
+                        Revenue durability and repeat behavior still under observation.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engagement Momentum -->
+    <section id="engagement">
+        <div class="section-inner">
+            <div class="tag reveal">Engagement Momentum</div>
+            <h2 class="section-title reveal reveal-delay-1">Engagement Momentum <span>Intact</span></h2>
+            <p class="subtitle reveal reveal-delay-1">WiomNet Transactions</p>
+            <div class="chart-area">
+                <div class="bar-chart reveal reveal-delay-2" id="barChart">
+                    <div class="bar-group">
+                        <div class="bar-value">224,000</div>
+                        <div class="bar dec" id="barDec"></div>
+                        <div class="bar-label">Dec'25</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-value" style="color: var(--pink);">234,000</div>
+                        <div class="bar jan" id="barJan"></div>
+                        <div class="bar-label">Jan'26</div>
+                    </div>
+                </div>
+                <div class="chart-notes">
+                    <h3 class="reveal reveal-delay-3">Despite Reset:</h3>
+                    <ul>
+                        <li class="reveal reveal-delay-4">Engagement increased</li>
+                        <li class="reveal reveal-delay-5">Byte-sized plan relevance sustained</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARPU/Day -->
+    <section id="arpu">
+        <div class="section-inner">
+            <div class="tag reveal">ARPU/Day</div>
+            <h2 class="section-title reveal reveal-delay-1">ARPU/Day <span>Holding Up</span></h2>
+            <div class="arpu-content">
+                <div class="arpu-cards">
+                    <div class="arpu-card reveal reveal-delay-2">
+                        <div class="arpu-label">Original Plan</div>
+                        <div class="arpu-value">~&#8377;17</div>
+                    </div>
+                    <div class="arpu-card reveal reveal-delay-3">
+                        <div class="arpu-label">Current</div>
+                        <div class="arpu-value">~&#8377;18</div>
+                        <div class="arpu-note">(Excluding booking fee)</div>
+                    </div>
+                </div>
+                <div class="arpu-highlight reveal reveal-delay-4">
+                    <div class="big-text">No degradation<br/>post-reset.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acceptance -->
+    <section id="acceptance">
+        <div class="section-inner">
+            <div class="tag reveal">Adoption</div>
+            <h2 class="section-title reveal reveal-delay-1">Acceptance of <span>New Ways of Working</span></h2>
+            <div class="acceptance-grid">
+                <div class="donut-card reveal reveal-delay-2">
+                    <div class="donut-wrapper">
+                        <svg viewBox="0 0 180 180" width="180" height="180">
+                            <circle cx="90" cy="90" r="75" fill="none" stroke="#fce4f2" stroke-width="16"/>
+                            <circle cx="90" cy="90" r="75" fill="none" stroke="var(--pink)" stroke-width="16"
+                                stroke-dasharray="471.24" stroke-dashoffset="471.24" stroke-linecap="round"
+                                class="donut-progress" data-percent="80"/>
+                        </svg>
+                        <div class="donut-text">80%</div>
+                    </div>
+                    <div class="donut-label">of partners transitioned</div>
+                    <div class="donut-sublabel">within 5 days</div>
+                </div>
+                <div class="donut-card reveal reveal-delay-3">
+                    <div class="donut-wrapper">
+                        <svg viewBox="0 0 180 180" width="180" height="180">
+                            <circle cx="90" cy="90" r="75" fill="none" stroke="#fce4f2" stroke-width="16"/>
+                            <circle cx="90" cy="90" r="75" fill="none" stroke="var(--pink)" stroke-width="16"
+                                stroke-dasharray="471.24" stroke-dashoffset="471.24" stroke-linecap="round"
+                                class="donut-progress" data-percent="90"/>
+                        </svg>
+                        <div class="donut-text">90%</div>
+                    </div>
+                    <div class="donut-label">of user base covered</div>
+                    <div class="donut-sublabel">~90% coverage</div>
+                </div>
+            </div>
+            <div class="acceptance-notes reveal reveal-delay-4">
+                <ul>
+                    <li>Remaining ~10-15K users are at risk</li>
+                    <li>Expected to be finalised shortly</li>
+                    <li>Partner-side alignment yet to be validated</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner-Side Reset -->
+    <section id="partner-reset">
+        <div class="section-inner">
+            <div class="tag reveal">Partner-Side Reset (In Progress)</div>
+            <h2 class="section-title reveal reveal-delay-1">Revised Partner Offering <span>Under Development</span></h2>
+            <div class="partner-grid">
+                <div class="partner-card reveal reveal-delay-2">
+                    <div class="card-icon">&#128196;</div>
+                    <p>Similar to customer-side <strong>pull-based systemic reset</strong></p>
+                </div>
+                <div class="partner-card reveal reveal-delay-3">
+                    <div class="card-icon">&#128197;</div>
+                    <p>To be finalised by <span class="highlight-text">31st March</span></p>
+                </div>
+                <div class="partner-card reveal reveal-delay-4">
+                    <div class="card-icon">&#129309;</div>
+                    <p><strong>Structural alignment</strong> continues</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Areas -->
+    <section id="focus">
+        <div class="section-inner">
+            <div class="tag reveal">Next 30-45 Days</div>
+            <h2 class="section-title reveal reveal-delay-1">Focus Areas: <span>We Will Closely Monitor</span></h2>
+            <div class="focus-grid">
+                <div class="focus-item reveal reveal-delay-2">
+                    <div class="focus-num">01</div>
+                    <div class="focus-label">Booking clarity</div>
+                </div>
+                <div class="focus-item reveal reveal-delay-3">
+                    <div class="focus-num">02</div>
+                    <div class="focus-label">User contamination</div>
+                </div>
+                <div class="focus-item reveal reveal-delay-3">
+                    <div class="focus-num">03</div>
+                    <div class="focus-label">System completeness</div>
+                </div>
+                <div class="focus-item reveal reveal-delay-4">
+                    <div class="focus-num">04</div>
+                    <div class="focus-label">Finalise transition of legacy customers</div>
+                </div>
+            </div>
+            <div class="focus-full">
+                <div class="focus-item reveal reveal-delay-5">
+                    <div class="focus-num">05</div>
+                    <div class="focus-label">When to restart performance marketing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Bertelsmann Monthly Review &middot; Jan'26 Update &middot; Post-Reset Operating Momentum
+    </footer>
+
+    <!-- Presentation Controls -->
+    <button class="pres-toggle" id="presToggle">Present</button>
+    <div class="pres-controls" id="presControls">
+        <button id="prevSlide">&#8592;</button>
+        <div class="pres-dots" id="presDots"></div>
+        <span class="pres-counter" id="presCounter"></span>
+        <button id="nextSlide">&#8594;</button>
+        <button id="fullscreenBtn" title="Fullscreen">&#x26F6;</button>
+    </div>
+
+    <script>
+        // ── Intersection Observer for reveal animations ──
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ── Bar chart animation ──
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.getElementById('barDec').classList.add('animate');
+                    setTimeout(() => {
+                        document.getElementById('barJan').classList.add('animate');
+                    }, 200);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const barChart = document.getElementById('barChart');
+        if (barChart) chartObserver.observe(barChart);
+
+        // ── Donut chart animation ──
+        const donutObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const circles = entry.target.querySelectorAll('.donut-progress');
+                    circles.forEach(circle => {
+                        const percent = parseInt(circle.dataset.percent);
+                        const circumference = 471.24;
+                        const offset = circumference - (circumference * percent / 100);
+                        circle.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                        setTimeout(() => {
+                            circle.style.strokeDashoffset = offset;
+                        }, 100);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.donut-card').forEach(el => donutObserver.observe(el));
+
+        // ── Counter animation ──
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter-value');
+                    counters.forEach(counter => {
+                        if (counter.dataset.animated) return;
+                        counter.dataset.animated = 'true';
+                        const target = parseInt(counter.dataset.target);
+                        const duration = 1500;
+                        const start = performance.now();
+
+                        function update(now) {
+                            const elapsed = now - start;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            counter.textContent = Math.round(target * eased);
+                            if (progress < 1) requestAnimationFrame(update);
+                        }
+                        requestAnimationFrame(update);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.metric-card').forEach(el => counterObserver.observe(el));
+
+        // ── Nav scroll effect & progress bar ──
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.getElementById('progressBar');
+
+        window.addEventListener('scroll', () => {
+            // Nav shadow
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+
+            // Progress bar
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+
+            // Active nav link
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (scrollTop >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ── Smooth scroll for nav links ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ── Presentation Mode ──
+        const slides = Array.from(document.querySelectorAll('section'));
+        let currentSlide = 0;
+        let presMode = false;
+
+        const presToggle = document.getElementById('presToggle');
+        const presDots = document.getElementById('presDots');
+        const presCounter = document.getElementById('presCounter');
+
+        // Build dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'pres-dot';
+            dot.addEventListener('click', () => goToSlide(i));
+            presDots.appendChild(dot);
+        });
+
+        function goToSlide(n) {
+            currentSlide = Math.max(0, Math.min(n, slides.length - 1));
+            slides.forEach(s => s.classList.remove('slide-active'));
+            slides[currentSlide].classList.add('slide-active');
+            // Trigger animations on active slide
+            slides[currentSlide].querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+            // Trigger bar chart if on that slide
+            if (slides[currentSlide].querySelector('#barChart')) {
+                document.getElementById('barDec').classList.add('animate');
+                setTimeout(() => document.getElementById('barJan').classList.add('animate'), 200);
+            }
+            // Trigger donuts
+            slides[currentSlide].querySelectorAll('.donut-progress').forEach(circle => {
+                const percent = parseInt(circle.dataset.percent);
+                const offset = 471.24 - (471.24 * percent / 100);
+                circle.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                setTimeout(() => { circle.style.strokeDashoffset = offset; }, 100);
+            });
+            // Trigger counters
+            slides[currentSlide].querySelectorAll('.counter-value').forEach(counter => {
+                if (counter.dataset.presAnimated) return;
+                counter.dataset.presAnimated = 'true';
+                const target = parseInt(counter.dataset.target);
+                const start = performance.now();
+                function update(now) {
+                    const progress = Math.min((now - start) / 1500, 1);
+                    counter.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            presDots.querySelectorAll('.pres-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === currentSlide);
+            });
+            presCounter.textContent = (currentSlide + 1) + ' / ' + slides.length;
+        }
+
+        function enterPresMode() {
+            presMode = true;
+            document.body.classList.add('pres-mode');
+            presToggle.textContent = 'Exit';
+            goToSlide(0);
+        }
+
+        function exitPresMode() {
+            presMode = false;
+            document.body.classList.remove('pres-mode');
+            presToggle.textContent = 'Present';
+            slides.forEach(s => s.classList.remove('slide-active'));
+            if (document.fullscreenElement) document.exitFullscreen();
+        }
+
+        presToggle.addEventListener('click', () => presMode ? exitPresMode() : enterPresMode());
+
+        document.getElementById('prevSlide').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('nextSlide').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                document.documentElement.requestFullscreen();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!presMode) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                goToSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                goToSlide(currentSlide - 1);
+            } else if (e.key === 'Escape') {
+                exitPresMode();
+            } else if (e.key === 'f' || e.key === 'F') {
+                document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+            }
+        });
+    </script>
+</body>
+</html>
